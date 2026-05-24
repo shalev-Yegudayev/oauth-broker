@@ -27,6 +27,22 @@ npm run lint     # ESLint
 
 The OAuth UI is in place: `LoginPage` triggers the backend redirect chain, `ProfilePage` (guarded by `AuthGuard`) renders the unified profile from `GET /profile`, and provider-specific sections render through a discriminated `provider` field. Logout and account-deletion buttons live on the profile header.
 
+## Architecture
+
+- **Routing**: [src/App.tsx](src/App.tsx) defines three routes — `/login`, `/profile` (wrapped in `AuthGuard`), and a catch-all redirect to `/login`. `AuthGuard` gates on the result of `useProfile`.
+- **API layer**: All backend calls go through `apiFetch<T>` in [src/lib/api.ts](src/lib/api.ts), which injects `credentials: 'include'`, throws `UnauthorizedError` on 401, and runs the response through an optional Zod schema. Do not call `fetch` directly from components or hooks.
+- **Server state**: TanStack Query hooks live in [src/hooks/](src/hooks/) (`useProfile`, `useLogout`, `useDeleteAccount`). Components consume these — they never own fetch logic.
+- **Provider model**: The profile is a discriminated union keyed by `user.provider` ([src/types/profile.ts](src/types/profile.ts)). Each provider has its own Zod schema under [src/types/provider-types/](src/types/provider-types/) and matching UI under [src/components/providers/](src/components/providers/). Adding a new provider = new schema file + new component folder + extend `ProviderProfileSchema` and `ProviderSectionsMap`.
+- **Errors**: Typed error classes in [src/lib/errors.ts](src/lib/errors.ts); OAuth callback error parsing in [src/lib/oauthErrors.ts](src/lib/oauthErrors.ts).
+
+## Path aliases
+
+`@/*` resolves to `src/*` (configured in `tsconfig.app.json` and `vite.config.ts`). Prefer it over relative imports across directories.
+
+## Environment
+
+`VITE_BACKEND_API_BASE_URL` must be set (e.g. in `.env.local`) — `apiFetch` throws at module load if missing. For local dev: `http://localhost:8000`.
+
 ## API communication rules
 
 - All fetch/axios calls to the backend **must** include `credentials: 'include'` so the session cookie travels cross-origin.

@@ -8,7 +8,7 @@ OAuth flow demo (Vorlon home assignment) — a provider-agnostic OAuth microserv
 
 | Layer | Stack | Dev URL |
 |---|---|---|
-| Frontend | React 19 + Vite 8 (JSX) | `http://localhost:5173` |
+| Frontend | React 19 + Vite 8 (TypeScript/TSX) | `http://localhost:5173` |
 | Backend | Python + FastAPI + Pydantic v2 | `http://localhost:8000` |
 | Session store | Redis 7 | `localhost:6379` |
 
