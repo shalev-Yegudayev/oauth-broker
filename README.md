@@ -1,6 +1,6 @@
 # OAuth Flow Demo
 
-Provider-agnostic OAuth microservice (Vorlon home assignment). Authenticates a user against a third-party provider (GitHub), enriches the result with a mock internal service, and returns a single normalized profile.
+Provider-agnostic OAuth microservice. Authenticates a user against a third-party provider (GitHub), enriches the result with a mock internal service, and returns a single normalized profile.
 
 ---
 
@@ -160,21 +160,6 @@ All endpoints live under `http://localhost:8000`.
 | `GET`    | `/profile`                  | session cookie | Returns `UnifiedProfile` (user, repos, `license`). Refreshes the token transparently if needed. `401` if expired past the refresh ceiling. |
 
 Errors are returned as structured JSON via the `OAuthError` / `ProviderError` handlers.
-
----
-
-## Claude Code Sessions (public)
-
-Public session artifacts recorded during the build, in chronological order:
-
-| #   | Phase                          | Link                                                                                                             |
-| --- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| 1   | Setup & backend design         | [docs/Vorlon home assignment phase one - setup.md](docs/Vorlon%20home%20assignment%20phase%20one%20-%20setup.md) |
-| 2   | Backend implementation         | https://claude.ai/code/session_019DhvbjSBnmh1aVzXKS7xhA                                                          |
-| 3   | Frontend implementation        | https://claude.ai/code/session_019wymAUK6rh2yk5gFmHqLDf                                                          |
-| 4   | Backend CR & security analysis | https://claude.ai/code/session_01BRnpXzz4Pu4BeLRGnUwNZy                                                          |
-
-Together these cover the analysis, planning, implementation, and review phases.
 
 ---
 
