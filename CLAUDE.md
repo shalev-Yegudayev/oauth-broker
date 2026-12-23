@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-OAuth flow demo (Vorlon home assignment) — a provider-agnostic OAuth microservice that authenticates a user, fetches third-party data (GitHub first), enriches it with a mock internal service, and returns a normalized profile.
+OAuth flow demo — a provider-agnostic OAuth microservice that authenticates a user, fetches third-party data (GitHub first), enriches it with a mock internal service, and returns a normalized profile.
 
 | Layer | Stack | Dev URL |
 |---|---|---|
